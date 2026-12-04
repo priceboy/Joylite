@@ -60,12 +60,13 @@ SUPABASE_STORAGE_BUCKET = os.environ.get("SUPABASE_STORAGE_BUCKET", "joylite-med
 SUPABASE_S3_ACCESS_KEY_ID = os.environ.get("SUPABASE_S3_ACCESS_KEY_ID", "")
 SUPABASE_S3_SECRET_ACCESS_KEY = os.environ.get("SUPABASE_S3_SECRET_ACCESS_KEY", "")
 SUPABASE_S3_REGION = os.environ.get("SUPABASE_S3_REGION", "")
+SUPABASE_S3_ENDPOINT = os.environ.get("SUPABASE_S3_ENDPOINT", "")
 if SUPABASE_URL and SUPABASE_S3_ACCESS_KEY_ID and SUPABASE_S3_SECRET_ACCESS_KEY and SUPABASE_S3_REGION:
     STORAGES = {
         "default": {
             "BACKEND": "catalog.storage.SupabasePublicMediaStorage",
             "OPTIONS": {
-                "endpoint_url": f"{SUPABASE_URL}/storage/v1/s3",
+                "endpoint_url": SUPABASE_S3_ENDPOINT or f"{SUPABASE_URL}/storage/v1/s3",
                 "access_key": SUPABASE_S3_ACCESS_KEY_ID,
                 "secret_key": SUPABASE_S3_SECRET_ACCESS_KEY,
                 "bucket_name": SUPABASE_STORAGE_BUCKET,
