@@ -1,5 +1,5 @@
-// Replace this demo number with Joylite's verified WhatsApp Business number before public promotion.
-const JOYLITE_WHATSAPP = "237000000000";
+// Joylite Health Group's verified WhatsApp contact number (Cameroon).
+const JOYLITE_WHATSAPP = "237683090689";
 const makeWhatsApp = (message) => "https://wa.me/" + JOYLITE_WHATSAPP + "?text=" + encodeURIComponent(message);
 const mainChat = document.querySelector(".whatsapp-main");
 if (mainChat) mainChat.href = makeWhatsApp("Hello Joylite Health Group, I would like to make an enquiry.");
