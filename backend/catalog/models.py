@@ -37,3 +37,28 @@ class Product(models.Model):
             except ValueError:
                 return ""
         return ""
+
+
+class SiteAsset(models.Model):
+    SLOT_CHOICES = [
+        ("logo", "Brand logo"),
+        ("hero", "Homepage hero / caregiver photo"),
+    ]
+    slot = models.CharField(max_length=20, choices=SLOT_CHOICES, unique=True)
+    image = models.ImageField(upload_to="site/")
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["slot"]
+        verbose_name = "Website image"
+        verbose_name_plural = "Website images"
+
+    def __str__(self):
+        return self.get_slot_display()
+
+    @property
+    def image_url(self):
+        try:
+            return self.image.url if self.image else ""
+        except ValueError:
+            return ""

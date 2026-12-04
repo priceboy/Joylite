@@ -1,7 +1,7 @@
 from django.db import connection
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
-from .models import Product
+from .models import Product, SiteAsset
 
 
 @require_GET
@@ -31,3 +31,12 @@ def product_list(request):
             "whatsapp_message": p.whatsapp_message or f"Hello Joylite, I am interested in {p.name}.",
         })
     return JsonResponse({"products": data})
+
+
+@require_GET
+def site_assets(request):
+    assets = {}
+    for asset in SiteAsset.objects.all():
+        if asset.image_url:
+            assets[asset.slot] = asset.image_url
+    return JsonResponse({"assets": assets})

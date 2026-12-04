@@ -13,6 +13,28 @@ function wireWhatsAppLinks(root = document) {
   });
 }
 
+async function loadSiteAssets() {
+  try {
+    const response = await fetch(JOYLITE_API_BASE + "/api/site-assets/", { headers: { Accept: "application/json" } });
+    if (!response.ok) return;
+    const payload = await response.json();
+    const assets = payload.assets || {};
+    if (assets.hero) {
+      const hero = document.querySelector(".hero-img");
+      if (hero) hero.src = assets.hero;
+    }
+    if (assets.logo) {
+      document.querySelectorAll("[data-site-logo]").forEach((logo) => {
+        logo.src = assets.logo;
+        logo.hidden = false;
+      });
+      document.querySelectorAll(".brand-mark").forEach((mark) => { mark.hidden = true; });
+    }
+  } catch (error) {
+    // Keep the built-in site branding and photos if the API is unavailable.
+  }
+}
+
 async function loadManagedProducts() {
   const grid = document.querySelector("[data-product-catalogue]");
   if (!grid) return;
@@ -66,6 +88,7 @@ async function loadManagedProducts() {
 }
 
 wireWhatsAppLinks();
+loadSiteAssets();
 loadManagedProducts();
 
 const toggle = document.querySelector(".menu-toggle");
