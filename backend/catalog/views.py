@@ -1,10 +1,18 @@
+from django.db import connection
 from django.http import JsonResponse
 from django.views.decorators.http import require_GET
 from .models import Product
 
+
 @require_GET
 def health(request):
-    return JsonResponse({"status": "ok", "service": "Joylite API"})
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute("SELECT 1")
+    except Exception:
+        return JsonResponse({"status": "error", "service": "Joylite API", "database": "unavailable"}, status=503)
+    return JsonResponse({"status": "ok", "service": "Joylite API", "database": "ok"})
+
 
 @require_GET
 def product_list(request):
