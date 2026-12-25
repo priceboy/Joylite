@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joylite.vercel.app/sitemap.xml
